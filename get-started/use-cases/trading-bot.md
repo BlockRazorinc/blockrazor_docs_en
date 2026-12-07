@@ -26,13 +26,13 @@ Signal monitoring determines when a bot can act, while transaction submission de
 
 #### **Sniper**
 
-A Sniper Bot monitors new token deployments, new liquidity pools, market-opening transactions, or other predefined events. Once a target signal appears, it immediately constructs and submits a transaction.
+A [Sniper Bot](https://blockrazor.io/trading-bots/sniping/) monitors new token deployments, new liquidity pools, market-opening transactions, or other predefined events. Once a target signal appears, it immediately constructs and submits a transaction.
 
 Its primary objective is to discover trading opportunities earlier, enter the target block or slot, and secure a more favorable ordering position.
 
 #### **Copy Trading**
 
-A Copy Trading Bot monitors the buys, sells, or position changes of a designated Leader wallet. It then constructs a Follower transaction according to predefined amounts, ratios, and strategy rules.
+A [Copy Trading](https://blockrazor.io/trading-bots/copy-trading/) Bot monitors the buys, sells, or position changes of a designated Leader wallet. It then constructs a Follower transaction according to predefined amounts, ratios, and strategy rules.
 
 Its primary objective is to reduce the inclusion-time gap between the Leader and Follower and minimize their execution-price difference.
 

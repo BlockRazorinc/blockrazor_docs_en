@@ -23,7 +23,7 @@ Currently, only Metamask and OKX wallets support one-click addition. The followi
 
 {% stepper %}
 {% step %}
-Go to [http://blockrazor.io/rpc/?chain=bsc](http://127.0.0.1:4186/rpc/?chain=bsc)
+Go to [BSC RPC](http://blockrazor.io/rpc/bsc) or [Ethereum RPC](http://blockrazor.io/rpc/ethereum)
 {% endstep %}
 
 {% step %}
