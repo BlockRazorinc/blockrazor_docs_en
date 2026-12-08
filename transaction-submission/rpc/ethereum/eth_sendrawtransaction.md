@@ -7,7 +7,7 @@ metaLinks:
   canonical: eth_sendrawtransaction.md
   alternates:
     - >-
-      https://app.gitbook.com/s/QJcHRn7SY50Ny5UQhXHy/transaction-submission/rpc/ethereum-rpc/eth_sendrawtransaction
+      https://app.gitbook.com/s/QJcHRn7SY50Ny5UQhXHy/transaction-submission/rpc/ethereum/eth_sendrawtransaction
 ---
 
 # Ethereum RPC eth\_sendRawTransaction

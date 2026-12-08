@@ -6,7 +6,7 @@ metaLinks:
   canonical: integration.md
   alternates:
     - >-
-      https://app.gitbook.com/s/QJcHRn7SY50Ny5UQhXHy/transaction-submission/rpc/ethereum-rpc/integration
+      https://app.gitbook.com/s/QJcHRn7SY50Ny5UQhXHy/transaction-submission/rpc/ethereum/integration
 ---
 
 # Integrate Ethereum RPC into Project

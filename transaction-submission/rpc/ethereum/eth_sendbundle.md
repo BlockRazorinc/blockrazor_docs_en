@@ -6,7 +6,7 @@ metaLinks:
   canonical: eth_sendbundle.md
   alternates:
     - >-
-      https://app.gitbook.com/s/QJcHRn7SY50Ny5UQhXHy/transaction-submission/rpc/ethereum-rpc/eth_sendbundle
+      https://app.gitbook.com/s/QJcHRn7SY50Ny5UQhXHy/transaction-submission/rpc/ethereum/eth_sendbundle
 ---
 
 # Ethereum RPC eth\_sendBundle

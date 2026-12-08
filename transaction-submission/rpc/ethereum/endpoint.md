@@ -6,7 +6,7 @@ metaLinks:
   canonical: endpoint.md
   alternates:
     - >-
-      https://app.gitbook.com/s/QJcHRn7SY50Ny5UQhXHy/transaction-submission/rpc/ethereum-rpc/endpoint
+      https://app.gitbook.com/s/QJcHRn7SY50Ny5UQhXHy/transaction-submission/rpc/ethereum/endpoint
 ---
 
 # Ethereum RPC Endpoint

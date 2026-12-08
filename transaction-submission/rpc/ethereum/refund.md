@@ -6,7 +6,7 @@ metaLinks:
   canonical: refund.md
   alternates:
     - >-
-      https://app.gitbook.com/s/QJcHRn7SY50Ny5UQhXHy/transaction-submission/rpc/ethereum-rpc/refund
+      https://app.gitbook.com/s/QJcHRn7SY50Ny5UQhXHy/transaction-submission/rpc/ethereum/refund
 ---
 
 # Ethereum RPC Refund Mechanism

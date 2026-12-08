@@ -7,7 +7,7 @@ metaLinks:
   canonical: ./
   alternates:
     - >-
-      https://app.gitbook.com/s/QJcHRn7SY50Ny5UQhXHy/transaction-submission/rpc/ethereum-rpc
+      https://app.gitbook.com/s/QJcHRn7SY50Ny5UQhXHy/transaction-submission/rpc/ethereum
 ---
 
 # Ethereum RPC: MEV Protection & Backrun Refund
