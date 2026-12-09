@@ -45,13 +45,21 @@ If your system needs its local nodes to synchronize with the latest blocks and w
 
 ### Benchmark
 
-We compared nodes connected to BlockRazor Relay with nodes not connected to Relay in four regions: Dublin, Frankfurt, Tokyo, and Virginia. The evaluation method was based on the block reception logs of nodes, comparing the time difference between the two nodes receiving the same block to verify the improvement effect of full node synchronization on the local full node synchronization speed.
+BlockRazor Relay-connected nodes received blocks first in **93.11%–97.71%** of comparisons across Frankfurt, Tokyo, Dublin, and Virginia during the measurement period. Reported average lead times ranged from **11.02 ms to 15.39 ms**.
 
-<table><thead><tr><th width="117.09765625">Region</th><th width="264.55859375">Relay-Connected Node Lead Rate</th><th>Avg Lead</th><th>P90 Lead</th></tr></thead><tbody><tr><td>Dublin</td><td>98.92%</td><td>32 ms</td><td>66 ms</td></tr><tr><td>Frankfurt</td><td>98.92%</td><td>44 ms</td><td>63 ms</td></tr><tr><td>Tokyo</td><td>99.51%</td><td>113 ms</td><td>654 ms</td></tr><tr><td>Virginia</td><td>98.64%</td><td>33 ms</td><td>98 ms</td></tr></tbody></table>
+**Measurement period:** December 8, 14:06 – December 9, 02:06 (UTC), covering 12 hours.
 
-The results show that nodes connected to the Relay exhibit a consistent advantage across all four regions. Based on matched block samples, the leading percentage of nodes connected to the Relay in Dublin, Frankfurt, Tokyo, and Virginia reached 98.92%, 98.92%, 99.51%, and 98.64%. This indicates that in the vast majority of comparable samples, nodes connected to the BlockRazor Relay synchronize to new blocks earlier, thus obtaining the latest on-chain state more quickly.
+This benchmark compares block reception times on nodes connected to BlockRazor Relay with those on nodes not connected to Relay in each region. Reception logs for the same blocks are compared to measure which node receives a block first and the difference in arrival time.
 
-In terms of lead time, the average lead time of nodes connected to the relay in the four regions is approximately 32ms, 44ms, 113ms, and 33ms, respectively; in the P90 dimension, the lead time reaches 66ms, 63ms, 654ms, and 98ms, respectively. This indicates that full-node synchronization not only improves the lead probability but also maintains a considerable synchronization advantage in higher quantile scenarios.
+<table><thead><tr><th width="113.82421875">Region</th><th width="120.32421875">Peer Count at Check Time</th><th>Relay First-Arrival Rate</th><th>Non-Relay First-Arrival Rate</th><th>Average Lead</th><th>Median Lead</th><th align="right">P95 Lead</th></tr></thead><tbody><tr><td>Frankfurt</td><td>299</td><td><strong>97.33%</strong></td><td>2.67%</td><td>11.75 ms</td><td>7.79 ms</td><td align="right">31.63 ms</td></tr><tr><td>Tokyo</td><td>299</td><td><strong>97.71%</strong></td><td>2.29%</td><td>15.39 ms</td><td>8.53 ms</td><td align="right">50.94 ms</td></tr><tr><td>Dublin</td><td>300</td><td><strong>93.11%</strong></td><td>6.89%</td><td>12.71 ms</td><td>10.59 ms</td><td align="right">30.65 ms</td></tr><tr><td>Virginia</td><td>300</td><td><strong>97.04%</strong></td><td>2.96%</td><td>11.02 ms</td><td>7.73 ms</td><td align="right">28.67 ms</td></tr></tbody></table>
+
+Peer counts reflect the number of peers at the time of the check; they are not the number of block samples. P95 refers to the 95th percentile of the reported lead-time metric.
+
+Relay-connected nodes received blocks first in the majority of comparisons in all four regions. Tokyo recorded the highest first-arrival rate at **97.71%**, followed by Frankfurt at **97.33%**, Virginia at **97.04%**, and Dublin at **93.11%**.
+
+Tokyo also recorded the largest average lead (**15.39 ms**) and P95 lead (**50.94 ms**). Dublin recorded the largest median lead at **10.59 ms**. Across all four regions, median lead times ranged from **7.73 ms to 10.59 ms**, while P95 lead times ranged from **28.67 ms to 50.94 ms**.
+
+These results demonstrate a block reception advantage for Relay-connected nodes across the four tested regions during this measurement period, supporting earlier access to newly received block data.
 
 ### Price
 
