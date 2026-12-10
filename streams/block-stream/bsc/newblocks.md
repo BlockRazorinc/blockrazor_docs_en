@@ -33,13 +33,20 @@ NewBlocks distributes the latest block data based on [BEF](../../../core-technol
 
 ### Benchmark
 
-In our benchmark on the latency of receiving new blocks, we compared BlockRazor with a regular Node in four regions: Dublin, Frankfurt, Tokyo, and Virginia. The evaluation was based on the time difference for clients receiving the same block from BlockRazor and node in the comparable sample.
+We conducted a **one-hour** parallel comparison of new-block reception latency between BlockRazor and a standard node across four regions: Dublin, Frankfurt, Tokyo, and Virginia. The test ran from **03:24:07 to 04:24:07 UTC on December 10, 2026**, with **7,997 blocks** recorded.
 
-<table><thead><tr><th width="131.58203125">Region</th><th width="190.0703125">BlockRazor Lead Rate</th><th>Avg Lead</th><th>P50 Lead</th><th>P90 Lead</th></tr></thead><tbody><tr><td>Dublin</td><td><strong>100.0%</strong></td><td>60.4 ms</td><td>50.5 ms</td><td>90.7 ms</td></tr><tr><td>Frankfurt</td><td><strong>100.0%</strong></td><td>61.5 ms</td><td>54.7 ms</td><td>92.3 ms</td></tr><tr><td>Tokyo</td><td><strong>100.0%</strong></td><td>239.1 ms</td><td>145.7 ms</td><td>622.9 ms</td></tr><tr><td>Virginia</td><td><strong>99.5%</strong></td><td>69.0 ms</td><td>58.3 ms</td><td>121.6 ms</td></tr></tbody></table>
+For each comparable block, we measured the difference between the two reception timestamps to determine which service received the block first. Lead time is calculated by subtracting BlockRazor’s reception timestamp from the standard node’s reception timestamp. A positive value means BlockRazor received the block earlier.
 
-The results show that BlockRazor maintained a consistent lead across all four regions. In the Frankfurt, Tokyo, and  Dublin regions, BlockRazor achieved a 100% lead rate; in the Virginia region, the lead rate reached 99.5%. In terms of lead magnitude, BlockRazor's average lead time across different regions was approximately 60.4 ms, 61.5 ms, 239.1 ms, and 69.0ms; under the P90 dimension, the lead magnitudes were 90.7 ms, 92.3 ms, 622.9ms, and 121.6ms, respectively.
+| Region    | BlockRazor Lead Rate | Avg Lead | P50 Lead | P90 Lead |
+| --------- | -------------------: | -------: | -------: | -------: |
+| Dublin    |          **100.00%** |  45.1 ms |  44.6 ms |  62.1 ms |
+| Frankfurt |          **100.00%** |  37.5 ms |  33.6 ms |  54.1 ms |
+| Tokyo     |          **100.00%** |  37.6 ms |  32.2 ms |  57.0 ms |
+| Virginia  |          **100.00%** |  57.6 ms |  52.5 ms |  77.5 ms |
 
-This indicates that BlockRazor is able to receive block data more consistently ahead of ordinary nodes when new blocks arrive.
+BlockRazor achieved a **100.00% lead rate** across comparable samples in all four regions, with average lead times ranging from **37.5 to 57.6 ms**. Virginia recorded the largest average lead at **57.6 ms**, followed by Dublin at **45.1 ms**, Tokyo at **37.6 ms**, and Frankfurt at **37.5 ms**. Across the four regions, P50 lead times ranged from **32.2 to 52.5 ms**, while P90 lead times ranged from **54.1 to 77.5 ms**.
+
+No blocks were missing from either side of the comparison, and no disconnections or collection queue losses were observed in any region during the test. Block heights remained continuous, and the raw timestamps were cross-checked against the calculated results. Under the deployment conditions and test window described above, BlockRazor received new-block data earlier than the standard node in all four regions.
 
 ### Price
 

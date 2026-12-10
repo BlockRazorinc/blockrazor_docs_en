@@ -1,6 +1,6 @@
 # Table of contents
 
-## Get Started
+## <i class="fa-user-unlock">:user-unlock:</i> Get Started
 
 * [Global Low-Latency Web3 Infrastructure](README.md "Overview")
 * [Supported Blockchain Networks](get-started/supported-chains.md "Supported Chains")
@@ -14,7 +14,7 @@
   * [Global Low-latency Infrastructure for Quant Trading](get-started/use-cases/quant-trading.md "Quant Trading")
   * [BlockRazor RPC for Individual Traders](get-started/use-cases/individual-trader.md "Individual Trader")
 
-## Streams
+## <i class="fa-square-down">:square-down:</i> Streams
 
 * [Real-Time Blockchain Block Streams](streams/overview.md "Overview")
 * [Public Mempool for BSC & Etherum](streams/public-mempool/README.md "Public Mempool")
@@ -53,7 +53,7 @@
     * [BSC GetGasPriceStream](streams/network-fee-stream/bsc/getgaspricestream.md "GetGasPriceStream")
     * [BSC GetAllGasPriceStream](streams/network-fee-stream/bsc/getallgaspricestream.md "GetAllGasPriceStream")
 
-## Transaction Submission
+## <i class="fa-square-up">:square-up:</i> Transaction Submission
 
 * [Blockchain Transaction Submission Guide](transaction-submission/overview.md "Overview")
 * [BlockRazor RPC: BSC & Ethereum](transaction-submission/rpc/README.md "RPC")
@@ -125,7 +125,7 @@
     * [Elysium eth\_sendRawTransaction API](transaction-submission/transaction-sending/elysium/eth_sendrawtransaction.md "eth_sendRawTransaction")
 * [Gas Sponsor for Blockchain Transactions](transaction-submission/gas-sponsor.md "Gas Sponsor")
 
-## Core Technology
+## <i class="fa-dev">:dev:</i> Core Technology
 
 * [Blockchain Edge Fabric](core-technology/blockchain-edge-fabric.md)
 
