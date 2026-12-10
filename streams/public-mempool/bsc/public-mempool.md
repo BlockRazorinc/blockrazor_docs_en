@@ -39,13 +39,15 @@ In the EVM network, transactions typically propagate through the mempool before 
 
 ### Benchmark
 
-In our transaction reception latency benchmark, we compared BlockRazor with a regular Node in four regions: Dublin, Frankfurt, Tokyo, and Virginia. The evaluation was based on the time difference for clients receiving the same transaction from BlockRazor and regular Node among comparable samples.
+We compared transaction reception latency between BlockRazor and a standard node in four regions: Dublin, Frankfurt, Tokyo, and Virginia. Each regional test ran for one hour, from **06:55:28 to 07:55:28 UTC on December 10**.
 
-<table><thead><tr><th width="120.25390625">Region</th><th width="188.93359375">BlockRazor Lead Rate</th><th>Avg Lead</th><th>P50 Lead</th><th>P90 Lead</th></tr></thead><tbody><tr><td>Dublin</td><td><strong>99.7%</strong></td><td>43.7 ms</td><td>28.8 ms</td><td>89.7 ms</td></tr><tr><td>Frankfurt</td><td><strong>99.5%</strong></td><td>29.0 ms</td><td>21.5 ms</td><td>48.1 ms</td></tr><tr><td>Tokyo</td><td><strong>99.8%</strong></td><td>136.4 ms</td><td>119.5 ms</td><td>218.7 ms</td></tr><tr><td>Virginia</td><td><strong>99.8%</strong></td><td>55.1 ms</td><td>40.5 ms</td><td>107.4 ms</td></tr></tbody></table>
+The evaluation used transactions received by both systems and compared the first reception timestamp for each transaction. The BlockRazor lead rate represents the percentage of these common transactions that BlockRazor received before the standard node.
 
-The results show that BlockRazor maintained a significant lead in all four regions. Its transaction reception lead rate exceeded 99% in all regions. In terms of lead magnitude, BlockRazor's average lead time in different regions was approximately 43.7ms, 29.0ms, 136.4ms, and 55.1ms; under the P90 dimension, the lead magnitudes reached 89.7ms, 48.1ms, 218.7ms, and 107.4ms, respectively.
+<table><thead><tr><th width="108.90234375">Region</th><th width="130.16796875">Common Transactions</th><th width="131.54296875">BlockRazor Lead Rate</th><th width="120.953125">Avg Lead</th><th width="113.26171875">P50 Lead</th><th width="113.69140625">P90 Lead</th></tr></thead><tbody><tr><td>Dublin</td><td>528,167</td><td><strong>98.63%</strong></td><td>16.63 ms</td><td>14.77 ms</td><td>40.84 ms</td></tr><tr><td>Frankfurt</td><td>504,727</td><td><strong>99.04%</strong></td><td>14.92 ms</td><td>12.59 ms</td><td>39.17 ms</td></tr><tr><td>Tokyo</td><td>485,295</td><td><strong>97.86%</strong></td><td>22.96 ms</td><td>14.77 ms</td><td>71.14 ms</td></tr><tr><td>Virginia</td><td>528,289</td><td><strong>99.10%</strong></td><td>23.44 ms</td><td>18.38 ms</td><td>57.31 ms</td></tr></tbody></table>
 
-The results above demonstrate that BlockRazor exhibits a stable priority reception capability in the transaction propagation chain, enabling it to capture transactions earlier than ordinary nodes in the vast majority of comparable samples.
+During this test, BlockRazor’s transaction reception lead rate ranged from **97.86% to 99.10%** across the four regions, with average leads of **14.92–23.44 ms**. P90 leads ranged from **39.17 to 71.14 ms**.
+
+These results show that, within the common transaction samples collected during this one-hour test, BlockRazor demonstrated a transaction reception advantage in all four regions, receiving the vast majority of comparable transactions before the standard node.
 
 ### Price
 
