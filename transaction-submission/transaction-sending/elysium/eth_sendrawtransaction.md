@@ -2,6 +2,7 @@
 description: >-
   Learn about the BlockRazor Elysium eth_sendRawTransaction API, including its
   overview, pricing, request parameters, request examples, and response examples
+hidden: true
 ---
 
 # Elysium eth\_sendRawTransaction API
