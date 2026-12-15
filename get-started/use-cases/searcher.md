@@ -125,8 +125,6 @@ Construct and sign a raw transaction or batch
 Robinhood Chain Transaction Sending
 ```
 
-Evaluate our [Node-required Sequencer Feed Ultra](https://docs.blockrazor.io/streams/node-stream/robinhood-chain/sequencer-feed-ultra) when millisecond-level differences have measurable value for your production strategy. Ultra preserves Node-required delivery semantics and optimizes the transmission path.
-
 #### Robinhood Chain scenario 2: Arbitrage signal acquisition without a node
 
 If your arbitrage strategy primarily needs the latest block signal and does not depend on complete continuous state, use our [Direct Sequencer Feed](https://docs.blockrazor.io/streams/node-stream/robinhood-chain/direct-sequencer-feed).
@@ -141,7 +139,7 @@ Strategy decision and transaction construction
 Robinhood Chain Transaction Sending
 ```
 
-Our Direct Feed may skip intermediate blocks during congestion or when the client cannot process data quickly enough. It is not suitable for backrun or arbitrage strategies requiring complete block history or continuous local state. Evaluate [Direct Sequencer Feed Ultra](https://docs.blockrazor.io/streams/node-stream/robinhood-chain/direct-sequencer-feed-ultra) for more latency-sensitive workloads, and configure a reliable state and simulation source separately.
+Our Direct Feed may skip intermediate blocks during congestion or when the client cannot process data quickly enough. It is not suitable for backrun or arbitrage strategies requiring complete block history or continuous local state.
 
 #### Robinhood Chain transaction submission
 
@@ -192,7 +190,6 @@ We also provide corresponding data and submission capabilities for backrun or ar
 
 * Block signals: [Base Block Stream](https://docs.blockrazor.io/streams/block-stream/base/get-blockstream)
 * Submission: [Base Transaction Sending](https://docs.blockrazor.io/transaction-submission/transaction-sending/base/eth_sendrawtransaction)
-* Tip mode: [Base `eth_sendRawTransaction` with Tip](https://docs.blockrazor.io/transaction-submission/transaction-sending/base/eth_sendrawtransaction-tip)
 
 We still use the “signal → state → compute → submit” framework to help searchers select services, but each network requires its own APIs, data fields, and benchmarks.
 
