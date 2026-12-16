@@ -1,8 +1,7 @@
 ---
 description: >-
-  Compare Node-required, Direct, Standard, and Ultra Robinhood Chain Sequencer
-  Feeds. Choose the right mode and access benchmarks, endpoints, and setup
-  guides.
+  Compare Node-required, Direct Sequencer Feeds. Choose the right mode and
+  access benchmarks, endpoints, and setup guides.
 metaLinks:
   canonical: ./
   alternates:
@@ -20,23 +19,20 @@ The official Robinhood Chain mainnet Sequencer Feed endpoint is:
 wss://feed.mainnet.chain.robinhood.com
 ```
 
-BlockRazor provides low-latency Sequencer Feed services compatible with the official integration method. You can receive sequential blocks through a local node with a Node-required Feed, or access the latest blocks without operating a node through a Direct Feed. Both integration modes are available in Standard and Ultra versions.
+BlockRazor provides low-latency Sequencer Feed services compatible with the official integration method. You can receive sequential blocks through a local node with a Node-required Feed, or access the latest blocks without operating a node through a Direct Feed.
 
 > **Quick recommendation**
 >
 > * Choose **Node-required Sequencer Feed** when you need continuous blocks and complete local node state.
 > * Choose **Direct Sequencer Feed** when you do not operate a node and primarily need the latest block.
-> * Choose the corresponding **Ultra** version when minimizing delivery latency is a higher priority.
 > * If you are unsure, compare the four options below.
 
 ### Choose a Robinhood Chain Sequencer Feed
 
-| Service                | Node required | Delivery behavior                                                               | Best suited for                                                                | Integration guide              |
-| ---------------------- | ------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------ |
-| Node-required Standard | Yes           | Delivers blocks sequentially by height without skipping blocks                  | Node synchronization, backrunning, order flow, and quantitative trading        | Standard integration guide     |
-| Node-required Ultra    | Yes           | Preserves sequential delivery while further optimizing latency                  | Advanced arbitrage, order flow, and highly competitive quantitative strategies | Ultra integration guide        |
-| Direct Standard        | No            | Prioritizes the latest block and may skip intermediate blocks during congestion | Sniping, copy trading, and real-time signal monitoring                         | Direct integration guide       |
-| Direct Ultra           | No            | Prioritizes the latest block through the Ultra delivery path                    | Highly latency-sensitive sniping and copy-trading systems                      | Direct Ultra integration guide |
+| Service                | Node required | Delivery behavior                                                               | Best suited for                                                         | Integration guide          |
+| ---------------------- | ------------- | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | -------------------------- |
+| Node-required Standard | Yes           | Delivers blocks sequentially by height without skipping blocks                  | Node synchronization, backrunning, order flow, and quantitative trading | Standard integration guide |
+| Direct Standard        | No            | Prioritizes the latest block and may skip intermediate blocks during congestion | Sniping, copy trading, and real-time signal monitoring                  | Direct integration guide   |
 
 ### Node-required vs Direct Sequencer Feed
 
@@ -68,21 +64,6 @@ It is easier to operate and is suitable for applications focused on current on-c
 
 The Direct Feed prioritizes the latest block. Intermediate blocks may be skipped during congestion, so it should not be used for workloads that require a complete and continuous block history.
 
-### Standard vs Ultra
-
-The Standard version is intended for teams that need a stable, low-latency Feed while balancing infrastructure cost.
-
-The Ultra version builds on Standard and uses BlockRazor's Blockchain Edge Fabric and optimized delivery paths to further reduce Sequencer Feed delivery latency.
-
-Ultra is designed for environments where:
-
-* Competition is measured in milliseconds or microseconds.
-* Strategies need access to the latest chain state as early as possible.
-* The available transaction-construction window is short.
-* Standard performance is not sufficient for the production workload.
-
-Ultra does not change the delivery semantics of Node-required or Direct Feed. Before choosing Ultra, determine whether your application requires every block or only the latest block.
-
 ### How BlockRazor Reduces Feed Delivery Latency
 
 BlockRazor uses regional access points, optimized network routing, and underlying delivery infrastructure to distribute Robinhood Chain Sequencer Feed data to nodes and direct clients.
@@ -103,8 +84,6 @@ The published methodology is:
 4. Calculate the other Feed's relative latency from the difference between the two arrival timestamps.
 5. Aggregate P50, P90, P95, P99, maximum latency, and sample counts.
 
-In the Node-required tests published on October 2, 2026, clients were deployed in the AWS Ohio Availability Zones `use2-az1`, `use2-az2`, and `use2-az3`. Under those test conditions, the BlockRazor Feed maintained 100% win rate compared with the official Robinhood Chain Sequencer Feed.
-
 The benchmark tool is available on GitHub:
 
 [BlockRazor Robinhood Feed Benchmark Tool](https://github.com/BlockRazorinc/robinhood-feed-speed)
@@ -117,19 +96,11 @@ Start with the Node-required Standard guide:
 
 Integrate Node-required Sequencer Feed
 
-For more latency-sensitive strategies, compare and configure Ultra:
-
-Integrate Node-required Sequencer Feed Ultra
-
 #### If you do not operate a node
 
 Use Direct Feed to access the latest block data:
 
 Integrate Direct Sequencer Feed
-
-For more latency-competitive workloads:
-
-Integrate Direct Sequencer Feed Ultra
 
 You can also review the [Robinhood Chain product and performance overview](https://blockrazor.io/products/robinhood/) to compare Sequencer Feed and Transaction Sending services.
 
@@ -150,10 +121,6 @@ Not always. Node-required Feed must be consumed through a Robinhood Chain node a
 #### Why can Direct Feed skip blocks?
 
 Direct Feed prioritizes delivery of the latest block. If a client cannot process data quickly enough or the network becomes congested, intermediate blocks may be skipped so the connection can continue with the newest available data. It is therefore intended for real-time signals rather than complete historical synchronization.
-
-#### Should I choose Standard or Ultra?
-
-Choose Standard when you need a stable, low-latency production Feed at the standard service tier. Evaluate Ultra for highly competitive arbitrage, sniping, or other strategies where small delivery-time differences matter. Run an A/B test from your production region before making the final decision.
 
 #### Does 0 ms in the benchmark mean there is no latency?
 
