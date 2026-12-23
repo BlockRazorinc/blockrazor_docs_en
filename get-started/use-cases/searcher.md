@@ -103,13 +103,9 @@ We provide several BSC submission modes. Choose based on whether the transaction
 
 ### Onchain scenario example: Robinhood Chain
 
-On Robinhood Chain, we provide block signals to backrun and arbitrage searchers through the Sequencer Feed rather than a BSC-style public mempool. We offer Node-required and Direct access modes, each available in Standard and Ultra tiers.
+On Robinhood Chain, we provide block signals to backrun and arbitrage searchers through the Sequencer Feed rather than a BSC-style public mempool.
 
-#### Choose Node-required or Direct first
-
-<table><thead><tr><th width="172.078125">Mode</th><th width="126.52734375">Node required</th><th>Delivery behavior</th><th>Recommended searcher use</th></tr></thead><tbody><tr><td>Node-required Standard</td><td>Yes</td><td>Delivers blocks sequentially by height without skipping blocks</td><td>Node synchronization, backrunning, orderflow analysis, and arbitrage</td></tr><tr><td>Node-required Ultra</td><td>Yes</td><td>Preserves sequential delivery while further optimizing latency</td><td>Highly competitive backrun, arbitrage, and high-frequency strategies</td></tr><tr><td>Direct Standard</td><td>No</td><td>Prioritizes the latest block and may skip intermediate blocks during congestion</td><td>Arbitrage signal acquisition without complete local state</td></tr><tr><td>Direct Ultra</td><td>No</td><td>Prioritizes the latest block through the Ultra delivery path</td><td>More latency-sensitive arbitrage signal acquisition</td></tr></tbody></table>
-
-#### Robinhood Chain scenario 1: Backrun or arbitrage using complete local state
+#### Backrun or arbitrage using complete local state
 
 If your backrun or arbitrage strategy requires continuous blocks, complete local state, or local execution results, we recommend [Node-required Sequencer Feed](https://docs.blockrazor.io/streams/node-stream/robinhood-chain/sequencer-feed).
 
@@ -124,22 +120,6 @@ Construct and sign a raw transaction or batch
       ↓
 Robinhood Chain Transaction Sending
 ```
-
-#### Robinhood Chain scenario 2: Arbitrage signal acquisition without a node
-
-If your arbitrage strategy primarily needs the latest block signal and does not depend on complete continuous state, use our [Direct Sequencer Feed](https://docs.blockrazor.io/streams/node-stream/robinhood-chain/direct-sequencer-feed).
-
-```
-Direct Sequencer Feed Standard / Ultra
-      ↓
-Client parses the latest block and transaction signals
-      ↓
-Strategy decision and transaction construction
-      ↓
-Robinhood Chain Transaction Sending
-```
-
-Our Direct Feed may skip intermediate blocks during congestion or when the client cannot process data quickly enough. It is not suitable for backrun or arbitrage strategies requiring complete block history or continuous local state.
 
 #### Robinhood Chain transaction submission
 
@@ -162,7 +142,7 @@ The findings below come from benchmarks published in our GitBook and were rechec
 
 #### Robinhood Chain
 
-* **Node-required Sequencer Feed Ultra:** In the published multi-AZ AWS Ohio test, BlockRazor Ultra Feed delivered matched blocks earlier than the official Feed. [View the full benchmark](https://docs.blockrazor.io/streams/node-stream/robinhood-chain/sequencer-feed-ultra#benchmark)
+* **Node-required Sequencer Feed:** In the published multi-AZ AWS Ohio test, BlockRazor Ultra Feed delivered matched blocks earlier than the official Feed. [View the full benchmark](https://docs.blockrazor.io/streams/node-stream/robinhood-chain/sequencer-feed-ultra#benchmark)
 * **Transaction Sending:** In the published multi-region paired same-nonce transaction tests, BlockRazor regional endpoints achieved the higher inclusion share. [View the full benchmark](https://docs.blockrazor.io/transaction-submission/transaction-sending/robinhood-chain#benchmark)
 
 {% hint style="warning" %}
@@ -194,14 +174,6 @@ We also provide corresponding data and submission capabilities for backrun or ar
 We still use the “signal → state → compute → submit” framework to help searchers select services, but each network requires its own APIs, data fields, and benchmarks.
 
 ### FAQ
-
-<details>
-
-<summary><strong>How should I choose between Robinhood Chain Node-required and Direct Feed?</strong></summary>
-
-If your backrun or arbitrage strategy needs continuous blocks, complete local state, or local execution results, we recommend Node-required. If the system has no node and only needs the latest arbitrage signal, Direct may be used, while accounting for the possibility that intermediate blocks may be skipped during congestion.
-
-</details>
 
 <details>
 
