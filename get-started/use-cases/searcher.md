@@ -27,7 +27,7 @@ We do not treat a signal stream as complete state suitable for simulation. BSC N
 
 ### Multi-chain capabilities we provide for searchers
 
-<table><thead><tr><th width="153.27734375">Network</th><th>Signal and state capabilities</th><th>Transaction-submission capabilities</th></tr></thead><tbody><tr><td>BSC</td><td>Public Mempool, Private Mempool, NewBlocks, Full Node Synchronization, Network Fee Stream</td><td>RPC, Orderflow Auction, Block Builder, Broadcast Tx</td></tr><tr><td>Robinhood Chain</td><td>Node-required Sequencer Feed and Direct Sequencer Feed, both in Standard and Ultra tiers</td><td><code>eth_sendRawTransaction</code>, <code>eth_sendBatch</code></td></tr><tr><td>Ethereum</td><td>Public Mempool, NewBlocks, CL/EL Client Sync</td><td>RPC, Transaction Sending</td></tr><tr><td>Solana</td><td>Shred Stream, Geyser Stream, Network Fee Stream</td><td>Transaction Sending</td></tr><tr><td>Base</td><td>Block Stream</td><td>RPC, Transaction Sending</td></tr></tbody></table>
+<table><thead><tr><th width="153.27734375">Network</th><th>Signal and state capabilities</th><th>Transaction-submission capabilities</th></tr></thead><tbody><tr><td>BSC</td><td>Public Mempool, Private Mempool, NewBlocks, Full Node Synchronization, Network Fee Stream</td><td>RPC, Orderflow Auction, Block Builder, Broadcast Tx</td></tr><tr><td>Robinhood Chain</td><td>Node-required Sequencer Feed</td><td><code>eth_sendRawTransaction</code>, <code>eth_sendBatch</code></td></tr><tr><td>Ethereum</td><td>Public Mempool, NewBlocks, CL/EL Client Sync</td><td>RPC, Transaction Sending</td></tr><tr><td>Solana</td><td>Shred Stream, Geyser Stream, Network Fee Stream</td><td>Transaction Sending</td></tr><tr><td>Base</td><td>Block Stream</td><td>RPC, Transaction Sending</td></tr></tbody></table>
 
 ### Onchain scenario example: BSC
 
@@ -110,7 +110,7 @@ On Robinhood Chain, we provide block signals to backrun and arbitrage searchers 
 If your backrun or arbitrage strategy requires continuous blocks, complete local state, or local execution results, we recommend [Node-required Sequencer Feed](https://docs.blockrazor.io/streams/node-stream/robinhood-chain/sequencer-feed).
 
 ```
-Node-required Sequencer Feed Standard / Ultra
+Node-required Sequencer Feed
       ↓
 Continuous synchronization of a local Robinhood Chain node
       ↓
